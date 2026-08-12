@@ -39,20 +39,25 @@ profiles, memory, skills, tools, sessions, vault — she builds herself.
 ### 4 · Emotion
 - [Emotion System](Emotion-System) — the Plutchik 8-axis vector, the 24×24 table, EMOTION.md
 
-### 5 · The House Agents
-- [Doctor, Nurse, Janitor](Doctor-Nurse-Janitor) — diagnosis (free, read-only), repair (the sanctum key), hygiene
+### 5 · Maintenance
+- [Maintenance](Maintenance) — the category: how Athena keeps herself healthy
+  - [Doctor](Doctor) — diagnosis (free, read-only)
+  - [Nurse](Nurse) — repair (the sanctum key)
+  - [Custodian](Custodian) — performance scan (free)
+  - [Janitor](Janitor) — hygiene & cleanup
 
 ### 6 · The Schema
 - [Standard Markdown Schema](Standard-Markdown-Schema) — the 4-delimiter sandwich + the List schema
 - [Tools, Skills & Plugins](Tools-Skills-Plugins) — TOOL.md / SKILL.md / plugin.yaml
 
-### 7 · Survival
-- [The Wipe Test](Wipe-Test) — the operator-only developer test (4 keep files)
+### 7 · Developer (operator-only)
+- [Developer](Developer) — the operator-only side: developer tools + the testing section
+  - [Wipe Test](Wipe-Test) — the survival test (operator approval required)
+  - [Release Proposals](Release-Proposals) — how changes get proposed (tiers, CEO-only)
 
 ### 8 · Operation
 - [Running Athena](Running-Athena) — service, CLI, WEBGUI, schedules
 - [Backup & Restore](Backup-and-Restore) — full / quick zips
-- [Release Proposals](Release-Proposals) — how changes get proposed (tiers, CEO-only)
 - [Release](Release) — the road to 1.0.0
 
 ---

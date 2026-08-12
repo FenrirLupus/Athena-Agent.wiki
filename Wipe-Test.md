@@ -1,5 +1,8 @@
 # The Wipe Test
 
+*Part of the [Developer](Developer) section — the operator-only side of
+Athena.*
+
 The **operator-only developer survival test** — proof that Athena can be
 wiped down to 4 files and spring back fully operational.
 

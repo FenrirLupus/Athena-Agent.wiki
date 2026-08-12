@@ -1,5 +1,8 @@
 # Release Proposals
 
+*Part of the [Developer](Developer) section — the operator-only side of
+Athena.*
+
 How changes get proposed — the doctrine that keeps the wiki the
 known-good while the local build evolves.
 
