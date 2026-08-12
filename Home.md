@@ -44,10 +44,7 @@ profiles, memory, skills, tools, sessions, vault — she builds herself.
 
 ### 5 · Maintenance
 - [Maintenance](Maintenance) — the category: how Athena keeps herself healthy
-  - [Doctor](Doctor) — diagnosis (free, read-only)
-  - [Nurse](Nurse) — repair (the sanctum key)
-  - [Custodian](Custodian) — performance scan (free)
-  - [Janitor](Janitor) — hygiene & cleanup
+  (Doctor, Nurse, Custodian, Janitor — detailed as sections in [Systems](Systems))
 
 ### 6 · The Schema
 - [Standard Markdown Schema](Standard-Markdown-Schema) — the 4-delimiter sandwich + the List schema

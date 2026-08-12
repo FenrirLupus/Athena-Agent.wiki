@@ -1,17 +1,20 @@
 # Maintenance
 
 How Athena keeps herself healthy. The maintenance category covers the
-house agents — who diagnoses, who repairs, who scans, who cleans — and
-the division of labor between them.
+house agents — who diagnoses, who repairs, who scans, who cleans.
+
+**The full detail of each system lives in the [Systems](Systems) page
+— the generalized overview of every subsystem.** This page is the
+category summary.
 
 ## The maintenance agents
 
-| Agent | Role | Tier |
-|---|---|---|
-| [Doctor](Doctor) | Diagnosis — the free, read-only health check | free (zero provider) |
-| [Nurse](Nurse) | Repair — the only agent allowed to edit the code | repair pass |
-| [Custodian](Custodian) | Performance scan — the free optimization tier | free (zero provider) |
-| [Janitor](Janitor) | Hygiene — cleanup + optimization | free scan + reasoning pass |
+| System | Role | Tier | Detail |
+|---|---|---|---|
+| Doctor | Diagnosis — the free, read-only health check | free (zero provider) | [Systems · Doctor](Systems#doctor--the-diagnosis-system) |
+| Nurse | Repair — the only agent allowed to edit the code | repair pass | [Systems · Nurse](Systems#nurse--the-repair-system) |
+| Custodian | Performance scan — the free optimization tier | free (zero provider) | [Systems · Custodian](Systems#custodian--the-performance-scan-system) |
+| Janitor | Hygiene — cleanup + optimization | free scan + reasoning pass | [Systems · Janitor](Systems#janitor--the-hygiene-system) |
 
 ## The division of labor
 

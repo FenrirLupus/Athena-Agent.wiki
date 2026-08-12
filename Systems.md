@@ -15,7 +15,7 @@ report ok/warn/fail. Two modes: `live` (the boot + hourly pass,
 in-process, zero mutation) and `isolated` (the deep audit in a fresh
 subprocess). It never repairs; it reports.
 
-→ [Maintenance · Doctor](Doctor)
+*(the diagnosis system — see [Maintenance](Maintenance))*
 
 ---
 
@@ -29,7 +29,7 @@ diagnose → plan → build → execute → verify → summarize. Repairs only
 inside athena-system/; a repair that would diverge from the wiki is
 proposed as a release document, never silently applied.
 
-→ [Maintenance · Nurse](Nurse)
+*(the repair system — see [Maintenance](Maintenance))*
 
 ---
 
@@ -40,7 +40,7 @@ proposed as a release document, never silently applied.
 **How it functions:** a free, script-only scan (boot + hourly) that
 reports artifacts and dead-code candidates for the janitor to act on.
 
-→ [Maintenance · Custodian](Custodian)
+*(the performance scan — see [Maintenance](Maintenance))*
 
 ---
 
@@ -52,7 +52,7 @@ reports artifacts and dead-code candidates for the janitor to act on.
 disposable artifacts; reports code candidates (never removes code).
 Works from the custodian's findings; records every sweep.
 
-→ [Maintenance · Janitor](Janitor)
+*(the hygiene system — see [Maintenance](Maintenance))*
 
 ---
 
