@@ -34,7 +34,7 @@ skills/<name>/
 Skills have NO code — their depth is the references. The doctor, nurse,
 clock, calendar, schedule skills are built-in.
 
-## Plugins — the bundle
+## Plugins — the COMMUNITY modding layer
 
 A plugin is a self-registering package:
 
@@ -48,8 +48,14 @@ plugins/<name>/
 ```
 
 The plugin registers ITSELF: its tools into the tool registry, its
-skills into the skill index. The built-in weather-check plugin is the
-reference example.
+skills into the skill index.
+
+**PLUGINS ARE NOT NATIVE (the CEO's 08-12 directive).** Athena ships
+with NO bundled plugins — the shared plugins home is EMPTY by default.
+Plugins are the **community modding layer**: a way to modify Athena
+natively through community-based modding. The community installs their
+own; Athena does not ship any. The doctor enforces this — an empty
+plugins home is the correct default state.
 
 ## How they relate
 
@@ -58,6 +64,9 @@ Plugin ──► bundles ──► Tools (code) + Skills (judgment) + references
 Tool   ──► executes ──► a hands-off operation
 Skill  ──► decides  ──► when/how to use the tool
 ```
+
+Tools + skills are NATIVE (Athena ships her own). Plugins are the
+community extension layer — installed by the operator, never bundled.
 
 ## The agent's view
 
