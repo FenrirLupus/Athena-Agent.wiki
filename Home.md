@@ -52,6 +52,7 @@ profiles, memory, skills, tools, sessions, vault — she builds herself.
 ### 8 · Operation
 - [Running Athena](Running-Athena) — service, CLI, WEBGUI, schedules
 - [Backup & Restore](Backup-and-Restore) — full / quick zips
+- [Release Proposals](Release-Proposals) — how changes get proposed (tiers, CEO-only)
 - [Release](Release) — the road to 1.0.0
 
 ---
