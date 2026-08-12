@@ -25,6 +25,9 @@ profiles, memory, skills, tools, sessions, vault — she builds herself.
 
 ## The Tree
 
+### 0 · Overview
+- [Systems](Systems) — every subsystem in one place: purpose + how it functions
+
 ### 1 · Architecture
 - [Architecture](Architecture) — the two loops (server forever + messaging bounded), the gates, the thinking budget
 - [Safety & Scope](Safety-and-Scope) — the sanctum, the bounds rule, approvals
