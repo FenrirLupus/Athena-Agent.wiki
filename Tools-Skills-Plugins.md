@@ -1,0 +1,74 @@
+# Tools, Skills & Plugins
+
+Athena's capability model — three kinds of extension, each with its own
+structure and purpose.
+
+## Tools — hands-off buttons (have CODE)
+
+A tool is a dumb operation: a name, a schema, a function. Judgment about
+WHEN to use it lives in the skill / the loop — never in the tool itself.
+
+```
+tools/<name>/
+├── TOOL.md          ← the tool's INDEX (instructions + expectations)
+├── references/      ← the tool's library of knowledge (examples, spec)
+└── scripts/         ← the CODE — one tool per script
+```
+
+A folder can **bundle** related tools: `calendar/scripts/calendar.py` +
+`calendar_add.py` — one folder, multiple tools, one TOOL.md index.
+
+**The built-in generalized tools** live inside `athena-system/tools/`
+(clock, calendar, schedule) — they survive wipes and register at boot.
+
+## Skills — the brain (NO code)
+
+A skill is the agent's knowledge of WHEN and HOW to use a tool.
+
+```
+skills/<name>/
+├── SKILL.md          ← the skill body (frontmatter + instructions)
+└── references/       ← the skill's library (examples, deeper spec)
+```
+
+Skills have NO code — their depth is the references. The doctor, nurse,
+clock, calendar, schedule skills are built-in.
+
+## Plugins — the bundle
+
+A plugin is a self-registering package:
+
+```
+plugins/<name>/
+├── plugin.yaml       ← the manifest (name, tools, skills)
+├── references/       ← the plugin's knowledge library
+├── scripts/          ← shared helper code
+├── tools/            ← bundled tools (each <name>/tool.py with register())
+└── skills/           ← bundled skills
+```
+
+The plugin registers ITSELF: its tools into the tool registry, its
+skills into the skill index. The built-in weather-check plugin is the
+reference example.
+
+## How they relate
+
+```
+Plugin ──► bundles ──► Tools (code) + Skills (judgment) + references
+Tool   ──► executes ──► a hands-off operation
+Skill  ──► decides  ──► when/how to use the tool
+```
+
+## The agent's view
+
+The prompt's index shows the available tools (with their TOOL.md
+descriptions) and skills (name + description). The agent understands
+each tool is hands-off — the code handles the call — no chasing via
+terminal.
+
+## Where the code lives
+
+- `filesystem/tools.py` — the tool registry (`register`, `Tool`)
+- `intelligence/skills.py` — the skill loader + index
+- `intelligence/plugins.py` — plugin discovery + self-registration
+- `core/builtin_tools.py` — the built-in tools loader
