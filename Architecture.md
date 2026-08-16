@@ -23,6 +23,11 @@ scan) once at startup — both zero-provider. The scheduler re-runs the
 free tiers hourly; only the reasoning jobs (curator, enrich, janitor)
 use providers.
 
+**The boot also builds the TIMELINE GRAPH first** (the 1:1 architecture
+mirror — deleted-first-then-rebuilt), so the doctor's graph-integrity
+check verifies a PRESENT graph and the wiring diagram is ready the
+moment the operator opens it.
+
 ## The Messaging Loop (bounded turn)
 
 User message → model call → tool calls → model call → final reply.

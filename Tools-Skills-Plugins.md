@@ -63,7 +63,24 @@ plugins home is the correct default state.
 Plugin ──► bundles ──► Tools (code) + Skills (judgment) + references
 Tool   ──► executes ──► a hands-off operation
 Skill  ──► decides  ──► when/how to use the tool
+Workflow ─► guides  ──► the whole call (the 10 callable lanes)
 ```
+
+## The 08-15 workflow callables
+
+The 10 built-in workflows are **first-class callables** — advertised in
+the same function schema as tools and skills. The model invokes
+`workflow:<name>` to load a lane's full contract (frontmatter + doctrine
++ requirements) and apply it as its working guide. This closes the gap
+where a workflow lane was prompt-only and the model guessed
+`skill:programmer` (a workflow) and failed. Now: `workflow:conversation`,
+`workflow:roleplay`, `workflow:programmer`, … all dispatch like skills.
+
+**The creation rule:** if none of the built-ins match what the operator
+asks, she OFFERS to create a custom workflow. When the operator asks to
+create a workflow/skill/tool directly, she HONORS it (only pushing back
+when it already exists).
+
 
 Tools + skills are NATIVE (Athena ships her own). Plugins are the
 community extension layer — installed by the operator, never bundled.

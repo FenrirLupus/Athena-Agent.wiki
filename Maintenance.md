@@ -22,12 +22,17 @@ category summary.
 doctor diagnoses  →  nurse repairs  →  doctor verifies  →  custodian scans  →  janitor cleans
 ```
 
-- The **doctor** never mutates — it checks from outside.
+- The **doctor** never mutates — it checks from outside (including the
+  TIMELINE GRAPH's integrity — existence, freshness, 1:1 probe).
 - The **nurse** only repairs what the doctor diagnosed — in her sanctum
   scope (athena-system/), nothing else.
-- The **custodian** scans for performance issues — free, script-only.
+- The **custodian** scans for performance issues — free, script-only;
+  dead-code candidates come from the TIMELINE MAPPER (the one source of
+  truth), so only confirmed orphans are reported.
 - The **janitor** applies hygiene from the custodian's findings and
   reports dead-code candidates for the doctor/nurse to decide.
+- **The Evidence Doctrine:** graphs + logs are clues, never verdicts —
+  every finding is cross-referenced to the actual code before action.
 
 ## Generalized example
 

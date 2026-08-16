@@ -10,10 +10,18 @@ functioning. This page maps them all in one place.
 **Purpose:** check the health of the house from the outside.
 
 **How it functions:** read-only diagnostics — hundreds of checks
-(integrity, profiles, providers, safety, context, built-ins) that
-report ok/warn/fail. Two modes: `live` (the boot + hourly pass,
-in-process, zero mutation) and `isolated` (the deep audit in a fresh
-subprocess). It never repairs; it reports.
+(integrity, profiles, providers, safety, context, built-ins, and the
+TIMELINE GRAPH itself) that report ok/warn/fail. Two modes: `live`
+(the boot + hourly pass, in-process, zero mutation) and `isolated`
+(the deep audit in a fresh subprocess). It never repairs; it reports.
+
+**The graph-integrity check (08-15):** the doctor verifies the timeline
+graph — its existence, freshness (no source file newer than the graph),
+unique node ids, a sane node band, spot-checks that dead nodes are truly
+unreferenced + alive nodes have real references, and an internal 1:1
+probe (an imported-but-unused module must map module=alive,
+function=dead). A mapper regression is caught before anyone trusts a
+wrong map.
 
 *(the diagnosis system — see [Maintenance](Maintenance))*
 
@@ -39,6 +47,11 @@ proposed as a release document, never silently applied.
 
 **How it functions:** a free, script-only scan (boot + hourly) that
 reports artifacts and dead-code candidates for the janitor to act on.
+**The 08-15 upgrade:** dead-code candidates now come from the TIMELINE
+MAPPER (the one source of truth with the 5 accuracy rules) instead of a
+separate hand-rolled tracer — the scan reports only mapper-confirmed
+dead code (0 false positives from registry pointers, framework
+decorators, or dynamic lookups).
 
 *(the performance scan — see [Maintenance](Maintenance))*
 
@@ -165,6 +178,71 @@ the reasoning jobs (curator, enrich, janitor) use providers.
 daily script-only schedule, rotating vault backups.
 
 → [Backup & Restore](Backup-and-Restore)
+
+---
+
+## The Parallel Queue — the execution system
+
+**Purpose:** concurrent turns without races.
+
+**How it functions:** per-profile lanes; each lane's requests execute
+concurrently (dynamic workers up to cores÷2, spawned on demand, idle-exit
+~60s) but PUBLISH in arrival order (a reorder buffer under one lock). The
+operator's active profile is never delayed by another profile's calls.
+Results complete oldest→newest.
+
+---
+
+## The Workflow system — the callable lanes
+
+**Purpose:** the basis and baseline of every LLM call.
+
+**How it functions:** 10 built-in single-.md workflows (auditor,
+conversation, counselor, learning, programmer, researcher, roleplay,
+strategist, teaching, writer) in `athena-system/workflows/builtin/` —
+Header (YAML frontmatter: name/description/when/safety/requirements) ›
+Body (doctrine gates) › Footer (checklist), exactly 4 `---` delimiters.
+The START call selects a lane; the CONTINUE calls fulfill its sections +
+requirements. **The 08-15 upgrade:** workflows are first-class callables —
+`workflow:<name>` dispatches like `skill:<name>` (the model loads a
+lane's full contract on demand), and all 10 lanes are advertised in the
+function schema. If none of the built-ins match the operator's ask, she
+offers to create a custom workflow (honored when asked directly, pushing
+back only when it already exists).
+
+---
+
+## The Timeline Graph — the architecture mirror
+
+**Purpose:** map the code 1:1 so the house can see itself.
+
+**How it functions:** an AST mapper builds an operations graph (every
+module, function, class, method, import, annotation, attribute read,
+name load, callback, decorator, dynamic lookup, and config reference =
+a node or an edge). **The 5 accuracy rules (08-15):** base-class
+inheritance edges, dict-dispatch/registry references, framework
+decorator registration, f-string dynamic lookups (prefix resolution),
+and config/manifest symbol references. A function is ALIVE only when
+something calls/refs/imports it — a `defines` edge from an alive module
+is containment, not usage (imported ≠ used). The boot builds the graph
+(deleted-first-then-rebuild); the doctor verifies it; the custodian
+reports dead code from it. The graph is a candidate generator — every
+finding is cross-referenced to the real code before any action.
+
+---
+
+## The Evidence Doctrine — the cross-reference rule
+
+**Purpose:** graphs and logs are clues, never verdicts.
+
+**How it functions:** the TIMELINE GRAPHS + METRIC LOGS show
+possibilities (sick nodes, dead code, error bursts, guardrail blocks).
+A finding is evidence to investigate, never a conclusion. ALWAYS
+cross-reference: from the graph/log to the ACTUAL code and files they
+reference — trace imports, check callers, confirm the failure
+reproduces. Only a verified root cause is worth repairing; only a
+confirmed orphan is worth cleaning. The code wins when it contradicts
+the graph. (Carried by the Nurse + Janitor instructions.)
 
 ---
 
